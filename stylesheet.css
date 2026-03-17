@@ -1,0 +1,8 @@
+.display {
+    border-style: solid;
+    width: max-content;
+    padding: 10 px;
+    margin: 10px;
+    border-color: grey;
+    display: flex;
+}
