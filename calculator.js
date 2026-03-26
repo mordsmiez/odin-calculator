@@ -11,12 +11,7 @@ function multiplyNumbers(a,b) {
 }
 
 function divideNumbers(a,b) {
-    if (parseInt(b) === 0){
-        alert("You really should know better!")
-    }
-    else {
         return parseInt(a) / parseInt(b);
-    }
 }
 
 let firstNumber = "";
@@ -40,7 +35,13 @@ function operate (a, c, b) {
                 //display.textContent = result;
                 break;
             case "/":
-                result = divideNumbers(a, b);
+                if (parseInt(b) === 0){
+                    clearAll();
+                    alert("You should really know better!");
+                }
+                else {
+                    result = divideNumbers(a, b);
+                }    
                 //display.textContent = result;
                 break;
         }
@@ -51,6 +52,9 @@ function operate (a, c, b) {
     }
     else {
         alert("Please enter two numbers separated by an operator.");
+        if (firstNumber === ""){
+            clearAll();
+        }
     }
 }
 
@@ -95,14 +99,19 @@ function changeNumberInput(a) {
 }
 
 function fillOperator(b) {
-    if (operator === "") {
-        operator = operator + b;
-        display.textContent = firstNumber + operator;
-        }
+    if (firstNumber === ""){
+        alert("Please enter a number first!");
+    }
     else {
-        operate(firstNumber, operator, secondNumber);
-        operator = b;
-        display.textContent = firstNumber + operator;
+        if (operator === "") {
+            operator = operator + b;
+            display.textContent = firstNumber + operator;
+            }
+        else {
+            operate(firstNumber, operator, secondNumber);
+            operator = b;
+            display.textContent = firstNumber + operator;
+        }    
     }
 }
 
@@ -110,7 +119,8 @@ function clearAll() {
     firstNumber = "";
     operator = "";
     secondNumber = "";
-    display.textContent= "";
+    result = "";
+    display.textContent = "";
 }
 
 buttonOne.addEventListener("click", (event) => {changeNumberInput(1);
