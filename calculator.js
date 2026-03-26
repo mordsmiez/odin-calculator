@@ -11,7 +11,12 @@ function multiplyNumbers(a,b) {
 }
 
 function divideNumbers(a,b) {
-    return parseInt(a) / parseInt(b);
+    if (parseInt(b) === 0){
+        alert("You really should know better!")
+    }
+    else {
+        return parseInt(a) / parseInt(b);
+    }
 }
 
 let firstNumber = "";
@@ -20,31 +25,34 @@ let operator = "";
 let result = "";
 
 function operate (a, c, b) {
-    switch(c) {
-        case "+":
-            result = addNumbers(a, b);
-            //display.textContent = result;
-            break;
-        case "-":
-            result = subtractNumbers(a, b);
-            //display.textContent = result;
-            break;
-        case "*":
-            result = multiplyNumbers(a,b);
-            //display.textContent = result;
-            break;
-        case "/":
-            result = divideNumbers(a, b);
-            //display.textContent = result;
-            break;
+    if (a != "" && b != "" && c != ""){
+        switch(c) {
+            case "+":
+                result = addNumbers(a, b);
+                //display.textContent = result;
+                break;
+            case "-":
+                result = subtractNumbers(a, b);
+                //display.textContent = result;
+                break;
+            case "*":
+                result = multiplyNumbers(a,b);
+                //display.textContent = result;
+                break;
+            case "/":
+                result = divideNumbers(a, b);
+                //display.textContent = result;
+                break;
+        }
+        firstNumber = result;
+        operator = "";
+        secondNumber = "";
+        display.textContent = firstNumber;
     }
-    firstNumber = result;
-    operator = "";
-    secondNumber = "";
-    display.textContent = firstNumber;
+    else {
+        alert("Please enter two numbers separated by an operator.");
+    }
 }
-
-
 
 
 const display = document.querySelector(".display");
@@ -71,11 +79,17 @@ const resetter = document.querySelector("#resetter");
 
 function changeNumberInput(a) {
     if (operator === "") {
-        firstNumber = firstNumber + a;
-        display.textContent = firstNumber;
+        if (firstNumber === result){
+            firstNumber = a;
+            display.textContent = firstNumber;
+        }
+        else {
+            firstNumber = firstNumber + String(a);
+            display.textContent = firstNumber;
+        }    
     }
     else {
-        secondNumber = secondNumber + a;
+        secondNumber = secondNumber + String(a);
         display.textContent = firstNumber + operator + secondNumber;
     }
 }
